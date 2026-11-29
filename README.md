@@ -5,16 +5,22 @@
 ## 电视上填这一行
 
 ```
-https://gcore.jsdelivr.net/gh/zhyfly214-web/tvbox-config@main/tvbox.json
+https://fastly.jsdelivr.net/gh/zhyfly214-web/tvbox-config@main/tvbox.json
 ```
 
 影视仓 -> 设置 -> 配置地址 -> 粘贴 -> 确定。
 
-## 备用线路
+## 备用线路（内容完全一致，md5 校验过）
 
 ```
-https://gh-proxy.com/https://raw.githubusercontent.com/zhyfly214-web/tvbox-config/main/tvbox.json
+https://jsd.onmicrosoft.cn/gh/zhyfly214-web/tvbox-config@main/tvbox.json
 ```
+
+```
+https://ghproxy.net/https://raw.githubusercontent.com/zhyfly214-web/tvbox-config/main/tvbox.json
+```
+
+三条线路实测耗时分别约 0.4s / 2.9s / 3.2s。
 
 ## 仓库文件
 
@@ -22,7 +28,7 @@ https://gh-proxy.com/https://raw.githubusercontent.com/zhyfly214-web/tvbox-confi
 |---|---|
 | tvbox.json | 主配置：7 个点播采集站 + 5 个直播源，不依赖 jar、不依赖外部解析接口 |
 | tvbox-pro.json | 增强版：额外带 spider jar 与 4 个解析器 |
-| storehouse.json | 多仓订阅：一次订阅 5 个多仓 |
+| storehouse.json | 多仓订阅：一次订阅 6 个多仓 |
 
 ## 源是怎么筛出来的
 
@@ -32,14 +38,14 @@ https://gh-proxy.com/https://raw.githubusercontent.com/zhyfly214-web/tvbox-confi
 
 - 点播源里只有**虎牙采集**和**淘片资源**直接返回 m3u8 播放地址；其余几个返回网页播放页地址，依赖影视仓自带的嗅探/解析。
 - 公共解析接口（虾米 / PM / m3u8.tv / 8090 / 看看）实测已失效或需要 JS 渲染，因此主配置里没有收录。
-- 直播源会衰减，一周内可播率可能明显下降。
+- 直播源会衰减。2026-11-29 复测：国产直播 100%、新闻频道与央视 M3U 约 87%、全球直播约 50%。国内 IPTV 源本身存在频道级抖动，单个台点不开是常态。
 
 ## 更新配置
 
 jsDelivr 对 main 分支有 CDN 缓存，改完可能不会立刻生效。两个办法：
 
 1. 地址后面加时间戳强制刷新：`.../tvbox.json?v=20261129`
-2. 用 commit SHA 固定版本：`https://gcore.jsdelivr.net/gh/zhyfly214-web/tvbox-config@<commit-sha>/tvbox.json`
+2. 用 commit SHA 固定版本：`https://fastly.jsdelivr.net/gh/zhyfly214-web/tvbox-config@<commit-sha>/tvbox.json`
 
 ## 注意
 
